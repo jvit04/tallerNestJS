@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Between, ILike, In, Repository } from 'typeorm';
 import { Foto } from './entities/foto.entity.js';
 import { CreateFotoDto } from './dto/create-foto.dto.js';
-import { UpdateFotoDto } from './dto/update-foto.dts.js';
+import { UpdateFotoDto } from './dto/update-foto.dto.js';
 import { Etiqueta } from './entities/etiqueta.entity.js';
 
 // src/fotos/fotos.service.ts
