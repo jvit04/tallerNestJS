@@ -11,10 +11,10 @@ import {
 } from 'typeorm';
 import { Etiqueta } from './etiqueta.entity.js';
 import { Album } from '../../albumes/entities/album.entity.js';
+import { Usuario } from '../../usuarios/entities/usuarios.entity.js';
 
 @Entity('fotos')
 export class Foto {
-    //Primary key autogenerada
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -61,4 +61,11 @@ fotografo: string | null;
     inverseJoinColumn: {name: 'etiqueta_id'},
   })
   etiquetas: Etiqueta[];
+
+
+@ManyToOne(() => Usuario, {
+    eager: true, 
+    onDelete: 'CASCADE',
+  })
+  autor: Usuario;
 }

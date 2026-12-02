@@ -2,6 +2,8 @@ import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req } from '@nestjs/
 import { AuthService } from './auth.service.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
 import { Public } from './decorators.js';
+import { LoginDto } from './dto/login.dto.js';
+import { RegistroDto } from './dto/registro.dto.js';
 
 @Controller('auth')
 export class AuthController {

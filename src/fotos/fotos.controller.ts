@@ -14,8 +14,14 @@ import {
 import { FotosService } from './fotos.service.js';
 import { CreateFotoDto } from './dto/create-foto.dto.js';
 import { QueryFotosDto } from './dto/query-fotos.dto.js';
-import { UpdateFotoDto } from './dto/update-foto.dto.js'; 
-import { Public } from '../auth/decorators.js';
+import { UpdateFotoDto } from './dto/update-foto.dto.js';
+import {
+  Public,
+  Roles,
+  UsuarioActual,
+  type UsuarioPayload,
+} from '../auth/decorators.js';
+import { Rol } from '../usuarios/entities/usuarios.entity.js';
 
 @Controller('fotos')
 export class FotosController {
@@ -34,15 +40,23 @@ export class FotosController {
   }
 
   @Post() // 201 Created por defecto
-  create(@Body() dto: CreateFotoDto) {
-    return this.fotosService.create(dto);
+  create(
+    @Body() dto: CreateFotoDto,
+    @UsuarioActual('sub') usuarioId: number,
+  ) {
+    return this.fotosService.create(dto, usuarioId);
   }
 
   @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateFotoDto) {
-    return this.fotosService.update(id, dto);
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateFotoDto,
+    @UsuarioActual() usuario: UsuarioPayload,
+  ) {
+    return this.fotosService.update(id, dto, usuario);
   }
 
+  @Roles(Rol.ADMIN)
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT) // 204: éxito sin cuerpo
   remove(@Param('id', ParseIntPipe) id: number) {

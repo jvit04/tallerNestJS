@@ -1,26 +1,27 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 export enum Rol {
-    ADMIN = 'admin',
-    USUARIO = 'usuario',
+  ADMIN = 'admin',
+  USUARIO = 'usuario',
 }
 
 @Entity('usuarios')
 export class Usuario {
-    @PrimaryGeneratedColumn()
-    id: number;
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column ({ length: 80})
-    nombre: string;
+  @Column({ length: 80 })
+  nombre: string;
 
-    @Column( { select: false }) //oculto
-    password: string;
+  @Column({ length: 120, unique: true })
+  email: string;
 
-    @Column({ type: 'enum', enum: Rol,
-        default: Rol.USUARIO })
-        rol: Rol;
+  @Column({ select: false }) // oculto
+  password: string;
 
-    @CreateDateColumn()
-    creadoEn: Date;
+  @Column({ type: 'enum', enum: Rol, default: Rol.USUARIO })
+  rol: Rol;
 
+  @CreateDateColumn()
+  creadoEn: Date;
 }
