@@ -22,7 +22,9 @@ import {
   type UsuarioPayload,
 } from '../auth/decorators.js';
 import { Rol } from '../usuarios/entities/usuarios.entity.js';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('fotos')
 @Controller('fotos')
 export class FotosController {
   constructor(private readonly fotosService: FotosService) {}
@@ -39,6 +41,7 @@ export class FotosController {
     return this.fotosService.findOne(id);
   }
 
+  @ApiBearerAuth()
   @Post() // 201 Created por defecto
   create(
     @Body() dto: CreateFotoDto,
@@ -46,7 +49,8 @@ export class FotosController {
   ) {
     return this.fotosService.create(dto, usuarioId);
   }
-
+  
+  @ApiBearerAuth()
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -54,8 +58,9 @@ export class FotosController {
     @UsuarioActual() usuario: UsuarioPayload,
   ) {
     return this.fotosService.update(id, dto, usuario);
-  }
+  } 
 
+  @ApiBearerAuth()
   @Roles(Rol.ADMIN)
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT) // 204: éxito sin cuerpo

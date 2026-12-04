@@ -4,7 +4,9 @@ import { UsuariosService } from '../usuarios/usuarios.service.js';
 import { Public } from './decorators.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RegistroDto } from './dto/registro.dto.js';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('fotos')
 @Controller('auth')
 export class AuthController {
     constructor(private readonly authService: AuthService,
@@ -23,7 +25,8 @@ export class AuthController {
     login(@Body() dto: LoginDto) {
         return this.authService.login(dto);
     }
-
+    
+    @ApiBearerAuth()
     @Get('perfil') // requiere token
     perfil(@Req() req: { usuario: { sub: number} }){
         return this.usuariosService.findById(req.usuario.sub)
